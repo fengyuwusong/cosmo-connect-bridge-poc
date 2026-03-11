@@ -1,0 +1,16 @@
+version: 1
+subgraphs:
+  - name: greeting
+    # routing url 仅是占位符作用，因为 plugin 会接管这个 datasource
+    routing_url: dns:///127.0.0.1:9999
+    grpc:
+      schema_file: ../../graphql/schema/greeting.graphql
+      proto_file: ../../generated/services/greeting/greeting/v1/service.proto
+      mapping_file: ../../generated/services/greeting/greeting/v1/mapping.json
+  - name: parting
+    # routing url 仅是占位符作用，因为 plugin 会接管这个 datasource
+    routing_url: dns:///127.0.0.1:9999
+    grpc:
+      schema_file: ../../graphql/schema/parting.graphql
+      proto_file: ../../generated/services/parting/parting/v1/service.proto
+      mapping_file: ../../generated/services/parting/parting/v1/mapping.json

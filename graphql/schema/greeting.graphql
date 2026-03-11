@@ -1,0 +1,17 @@
+type Query {
+  greeting(name: String!): Greeting!
+  greetingUpper(name: String!): Greeting!
+}
+
+type Mutation {
+  echoGreeting(input: EchoGreetingInput!): Greeting!
+}
+
+type Greeting {
+  message: String!
+}
+
+input EchoGreetingInput {
+  name: String!
+  prefix: String!
+}

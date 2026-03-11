@@ -1,0 +1,46 @@
+{
+  "services": [
+    {
+      "name": "greeting",
+      "protobuf_dir": "generated/services/greeting/greeting/v1"
+    },
+    {
+      "name": "parting",
+      "protobuf_dir": "generated/services/parting/parting/v1"
+    }
+  ],
+  "examples": [
+    {
+      "name": "basic_query",
+      "description": "Minimal query that proves Router can bridge one unary request into ConnectRPC.",
+      "file_name": "basic_query.json",
+      "payload": {
+        "query": "query { greeting(name: \"Codex\") { message } }"
+      }
+    },
+    {
+      "name": "full_query",
+      "description": "Query that exercises both generated service adapters in one GraphQL request.",
+      "file_name": "full_query.json",
+      "payload": {
+        "query": "query { greeting(name: \"Codex\") { message } greetingUpper(name: \"Codex\") { message } farewell(name: \"Codex\") { message } }"
+      }
+    },
+    {
+      "name": "full_mutation",
+      "description": "Mutation that exercises both generated service adapters in a write path.",
+      "file_name": "full_mutation.json",
+      "payload": {
+        "query": "mutation { echoGreeting(input: { name: \"Codex\", prefix: \"Welcome\" }) { message } echoFarewell(input: { name: \"Codex\", suffix: \"soon\" }) { message } }"
+      }
+    },
+    {
+      "name": "error_query",
+      "description": "Negative case that validates Connect error to gRPC status mapping.",
+      "file_name": "error_query.json",
+      "payload": {
+        "query": "query { greeting(name: \"error\") { message } }"
+      }
+    }
+  ]
+}
